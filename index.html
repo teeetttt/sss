@@ -564,6 +564,74 @@
       .modal-box { padding: 22px 18px; }
       .toast { bottom: 18px; font-size: 13px; }
     }
+
+    /* ---------- Visual polish layer ---------- */
+    :focus-visible { outline: 2px solid var(--c-gold-bright); outline-offset: 2px; }
+    body { background: radial-gradient(1200px 700px at 50% -10%, #2b2015 0%, var(--c-bg) 60%); }
+    .game-title { background-size: 220% 100%; animation: titleSheen 2.6s var(--ease-natural) 0.3s 1 both; }
+    @keyframes titleSheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+    .btn { position: relative; overflow: hidden; }
+    .btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.14), transparent 55%); pointer-events: none; }
+    .modal-box { background: linear-gradient(180deg, #30261c 0%, var(--c-surface-solid) 100%); border-color: var(--c-panel-border-strong); }
+    .board-wrapper { background: linear-gradient(145deg, #3a2d20, #2a2018); border: 1px solid var(--c-panel-border-strong); box-shadow: 0 24px 60px rgba(10,6,3,0.55), inset 0 1px 0 rgba(255,255,255,0.06); }
+    .board { background: #17110b; }
+    .cell:nth-child(even) { box-shadow: inset 0 0 0 40px rgba(255,255,255,0.022); }
+    .cell.selected, .cell.highlight-move, .cell.highlight-drop { transition: none; }
+    .cell.highlight-move::before, .cell.highlight-drop::before { content: ''; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: currentColor; opacity: 0.55; }
+    .cell.highlight-move::before { color: var(--c-sage-bright); } .cell.highlight-drop::before { color: var(--c-sky-bright); }
+    .cell.highlight-move:has(.piece)::before, .cell.highlight-drop:has(.piece)::before { display: none; }
+    .piece { box-shadow: inset 0 2px 3px rgba(255,255,255,0.35), inset 0 -4px 6px rgba(0,0,0,0.28), 0 4px 10px rgba(14,9,5,0.5); }
+    .piece.blue { border: 1px solid rgba(190,215,245,0.45); } .piece.red { border: 1px solid rgba(245,200,190,0.45); }
+    .hand-box, .log-box, .analysis-row, .status-badge, .volume-control { backdrop-filter: blur(10px); }
+    .hand-slot.selected { transform: translateY(-1px) scale(1.03); }
+    .status-badge { box-shadow: var(--shadow-soft); }
+    .log-item { font-variant-numeric: tabular-nums; }
+    .log-item.active-history { box-shadow: inset 0 0 0 1px var(--c-gold); }
+    .eval-bar { width: 96px; height: 10px; border-radius: 6px; background: #2a1f1a; border: 1px solid var(--c-panel-border); overflow: hidden; }
+    .eval-fill { height: 100%; width: 50%; background: linear-gradient(90deg, var(--c-sky), var(--c-sky-bright)); transition: width 0.45s var(--ease-natural); }
+    .eval-bar { background: linear-gradient(90deg, transparent 0, transparent 100%), var(--c-rose); }
+    .quality-badge { cursor: help; }
+
+    /* ---------- Hands: bigger, clearer, state-aware ---------- */
+    .hand-box { width: 156px; padding: 14px 12px; }
+    .hand-box.blue-hand { background: linear-gradient(180deg, rgba(91,143,196,0.16), var(--c-surface)); border-color: rgba(122,168,214,0.38); }
+    .hand-box.red-hand { background: linear-gradient(180deg, rgba(193,95,82,0.16), var(--c-surface)); border-color: rgba(217,126,110,0.38); }
+    .hand-box > div:first-child { font-size: 13px !important; letter-spacing: 0.6px; }
+    .hand-slot { gap: 6px; background: rgba(22,16,11,0.85); border-width: 1.5px; }
+    .hand-icon { font-size: 40px; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.45)); }
+    .hand-badge { top: 8px; right: 8px; min-width: 28px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: var(--c-text); background: rgba(0,0,0,0.45); border: 1px solid var(--c-panel-border-strong); }
+    .hand-slot::after { font-size: 11px; font-weight: 700; color: var(--c-text-soft); letter-spacing: 0.4px; }
+    #blue-hand-scissors::after, #red-hand-scissors::after { content: 'Scissors'; }
+    #blue-hand-rock::after, #red-hand-rock::after { content: 'Rock'; }
+    #blue-hand-paper::after, #red-hand-paper::after { content: 'Paper'; }
+    .hand-slot.disabled { opacity: 0.7; }
+    .hand-slot.empty { opacity: 0.28; filter: grayscale(0.7); }
+    .hand-slot:not(.empty) .hand-badge { background: var(--c-gold); color: #241a10; border-color: transparent; }
+    .hand-slot:not(.disabled):not(.empty) { border-color: var(--c-gold); animation: handReady 1.8s ease-in-out infinite; }
+    @keyframes handReady { 50% { box-shadow: 0 0 0 4px rgba(217,167,92,0.2); } }
+    @media (max-width: 768px) {
+      .hand-box { width: 100%; padding: 5px; }
+      .hand-icon { font-size: 22px; } .hand-slot::after { display: none; }
+      .hand-badge { position: static; min-width: 24px; height: 24px; font-size: 14px; }
+    }
+    /* ---------- Tutorial ---------- */
+    .tut-box { max-width: 460px; }
+    .tut-slide { min-height: 320px; display: flex; flex-direction: column; align-items: center; gap: 14px; animation: tutIn 0.35s var(--ease-natural); }
+    .tut-slide h3 { font-family: 'Fraunces', Georgia, serif; font-size: 21px; font-weight: 600; color: var(--c-gold-bright); }
+    .tut-slide p { font-size: 15px; line-height: 1.65; color: var(--c-text); text-align: center; max-width: 380px; }
+    @keyframes tutIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+    .tg { display: grid; gap: 3px; padding: 8px; background: rgba(0,0,0,0.28); border: 1px solid var(--c-panel-border); border-radius: 12px; }
+    .tc { width: 42px; height: 42px; border-radius: 7px; background: #241c15; display: flex; align-items: center; justify-content: center; position: relative; }
+    .tc.goal { background: #3a2a1a; box-shadow: inset 0 0 0 1.5px rgba(217,167,92,0.5); }
+    .tc.dot::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--c-sage-bright); animation: pulse 1.6s infinite; }
+    .tc.hit { box-shadow: inset 0 0 0 2px var(--c-rose-bright); }
+    .tc .piece { width: 34px; height: 34px; font-size: 17px; }
+    .tut-cycle { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .tut-cycle span, .tut-hand { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 20px; background: rgba(217,167,92,0.12); border: 1px solid var(--c-panel-border-strong); }
+    .tut-dots { display: flex; gap: 8px; justify-content: center; margin: 6px 0 18px; }
+    .tut-dots i { width: 8px; height: 8px; border-radius: 4px; background: #4a3d30; cursor: pointer; transition: all 0.25s var(--ease-natural); }
+    .tut-dots i.on { width: 22px; background: var(--c-gold); }
+    .tut-nav { display: flex; gap: 10px; } .tut-nav .btn { flex: 1; padding: 12px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
@@ -702,7 +770,7 @@
   <div class="screen-overlay hidden" id="tutorialPromptScreen">
     <div class="modal-box">
       <div class="modal-title">New Here?</div>
-      <p style="color:#a89a87; margin-bottom: 24px; font-size: 15px;">A quick two-minute rundown of how pieces move, capture, and win.</p>
+      <p style="color:#a89a87; margin-bottom: 24px; font-size: 15px;">A short illustrated walkthrough of how pieces move, capture, and win.</p>
       <div class="btn-group" style="max-width: 100%; flex-direction: row;">
         <button class="btn btn-primary" style="flex: 1;" onclick="startTutorial()">Show Me</button>
         <button class="btn" style="flex: 1;" onclick="skipTutorial()">Skip, I Know It</button>
@@ -711,18 +779,11 @@
   </div>
 
   <div class="screen-overlay hidden" id="tutorialContentScreen">
-    <div class="modal-box">
+    <div class="modal-box tut-box">
       <div class="modal-title">How to Play</div>
-      <div class="modal-body">
-        <ul>
-          <li><strong>Win the game</strong> by walking any piece onto the opponent's home row, or by leaving them with no legal moves.</li>
-          <li><strong>Moving:</strong> step one square in any direction, jump over one of your own pieces in front or diagonally, or place a piece from your reserve hand onto the board.</li>
-          <li><strong>Capturing</strong> follows classic Rock–Paper–Scissors: each piece beats one type and loses to another.</li>
-          <li><strong>Captured pieces</strong> join your reserve hand — you can drop them back in on your own four rows.</li>
-          <li><strong>Draws</strong> happen after threefold repetition, or 50 moves in a row with no capture or drop.</li>
-        </ul>
-      </div>
-      <button class="btn btn-primary" style="width: 100%; font-size: 17px; padding: 14px;" onclick="closeTutorial()">Got it, let's play</button>
+      <div id="tutStage"></div>
+      <div class="tut-dots" id="tutDots"></div>
+      <div class="tut-nav"><button class="btn" id="tutBack" onclick="tutStep(-1)">Back</button><button class="btn btn-primary" id="tutNext" onclick="tutStep(1)">Next</button></div>
     </div>
   </div>
 
@@ -733,6 +794,7 @@
       <p style="color:#a89a87; margin-bottom: 24px; font-size: 16px; font-weight: 600;" id="gameOverMsg"></p>
       <div class="btn-group" style="max-width: 100%;">
         <button class="btn btn-primary" style="width: 100%;" onclick="restartGame()">🔄 Play Again</button>
+        <button class="btn" style="width: 100%;" onclick="reviewLastGame()">🔍 Review Game</button>
         <button class="btn" style="width: 100%;" onclick="openExportPGN()">📤 Export PGN</button>
         <button class="btn" style="width: 100%;" onclick="showStartScreen()">🏠 Back to Main Menu</button>
       </div>
@@ -782,6 +844,7 @@
       </div>
       <div class="analysis-panel" id="analysisPanel">
         <div class="analysis-row">
+          <div class="eval-bar" title="Blue advantage"><div class="eval-fill" id="evalFill"></div></div>
           <span id="analysisEvalText">Evaluating…</span>
           <button class="btn-flip" id="toggleBestMoveBtn" onclick="toggleBestMoveOverlay()">💡 Best Move: ON</button>
           <button class="btn-flip" onclick="openExportPGN()">📤 Export PGN</button>
@@ -848,7 +911,8 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
   const DIFFICULTY_PRESETS = {
     easy:   { time: 700,  maxDepth: 5 },
     medium: { time: 2400, maxDepth: 12 },
-    hard:   { time: 6200, maxDepth: 50 }
+    hard:   { time: 6200, maxDepth: 50 },
+    review: { time: 2000, maxDepth: 50 }
   };
   const MAX_PLY = 128;
   const Q_MAX = 10;
@@ -1028,7 +1092,15 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
   function isRecapture(a,lastMove){return !!(a&&lastMove&&a.type==='move'&&lastMove.type==='move'&&a.tr===lastMove.tr&&a.tc===lastMove.tc);}
   function pieceAttackCount(st,r,c,p,t){let n=0;for(let i=0;i<8;i++){const nr=r+DIRS[i][0],nc=c+DIRS[i][1];if(inside(nr,nc)){const q=st.b[idx(nr,nc)];if(q&&pOf(q)!==p&&canEatType(t,tOf(q)))n++;}}return n;}
   function pieceDefenseCount(st,r,c,p,t){let n=0;for(let i=0;i<8;i++){const nr=r+DIRS[i][0],nc=c+DIRS[i][1];if(inside(nr,nc)){const q=st.b[idx(nr,nc)];if(q&&pOf(q)===p&&canEatType(tOf(q),t))n++;}}return n;}
+  // Result depends only on the board, side and piece type (not on which drop square is being
+  // scored), yet it used to be recomputed for every drop move at every node. Cache per position.
+  const IDT_SIZE=1<<17,idtA=new Uint32Array(IDT_SIZE),idtB=new Uint32Array(IDT_SIZE),idtV=new Int16Array(IDT_SIZE),idtF=new Uint8Array(IDT_SIZE);
   function immediateDropThreats(st,p,t){
+    const slot=(p==='blue'?0:3)+t,h=((st.keyA^Math.imul(slot+1,0x9e3779b1))>>>0)&(IDT_SIZE-1);
+    if(idtF[h]===slot+1&&idtA[h]===st.keyA&&idtB[h]===st.keyB)return idtV[h];
+    const v=immediateDropThreatsRaw(st,p,t);idtA[h]=st.keyA;idtB[h]=st.keyB;idtV[h]=v;idtF[h]=slot+1;return v;
+  }
+  function immediateDropThreatsRaw(st,p,t){
     const rows=p==='blue'?[5,6,7,8]:[0,1,2,3];let best=0;
     for(let i=0;i<4;i++)for(let c=0;c<9;c++){const r=rows[i];if(st.b[idx(r,c)]!==0)continue;let s=0;for(let d=0;d<8;d++){const nr=r+DIRS[d][0],nc=c+DIRS[d][1];if(!inside(nr,nc))continue;const q=st.b[idx(nr,nc)];if(q&&pOf(q)!==p&&canEatType(t,tOf(q)))s+=2;else if(q&&pOf(q)===p)s++;}if(forwardDist(r,p)<=1)s+=8;else if(forwardDist(r,p)<=2)s+=3;if(Math.abs(c-4)<=1)s+=2;if(s>best)best=s;}
     return best;
@@ -1224,8 +1296,7 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
     if(ply>=MAX_PLY-4)return evaluate(st,p); // hard recursion-depth guard, see search()
     const enemy0=opp(p);
     if(hasPieceAtGoal(st,enemy0))return -MATE+ply; // enemy already broke through on the move that led here
-    pathA[ply]=keyFor(st,p)[0];pathB[ply]=keyFor(st,p)[1];
-    const[keyA,keyB]=keyFor(st,p);if(repetitionDraw(keyA,keyB,ply))return DRAW;if(st.quiet>=100)return DRAW;
+    const kq=keyFor(st,p),keyA=kq[0],keyB=kq[1];pathA[ply]=keyA;pathB[ply]=keyB;if(repetitionDraw(keyA,keyB,ply))return DRAW;if(st.quiet>=100)return DRAW;
     const ownW=threatCount(st,p,1);if(ownW>0)return MATE-ply;const enemy=opp(p),enemyW=threatCount(st,enemy,1);
     if(enemyW>0){const evasions=[];legalActs(st,p,evasions,enemyW);if(evasions.length===0)return -MATE+ply;orderMoves(st,p,evasions,0,null,enemyW,ply);for(let i=0;i<evasions.length;i++){const a=evasions[i],u=makeMove(st,p,a),v=-qsearch(st,enemy,-beta,-alpha,ply+1,qply+1);unmakeMove(st,p,u);if(v>=beta)return beta;if(v>alpha)alpha=v;}return alpha;}
     const stand=evaluate(st,p);if(stand>=beta)return stand;if(stand>alpha)alpha=stand;if(qply>=Q_MAX)return stand;
@@ -1312,50 +1383,6 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
     unmakeMove(st,p,u);
     return s;
   }
-  // ---------- opening diversification ----------
-  // We keep the engine deterministic inside a search, then deliberately diversify only
-  // genuinely close opening candidates. This prevents repetitive book-like first moves
-  // without allowing randomness to override a tactical advantage.
-  function openingRand32(x){
-    x>>>=0; x^=x>>>16; x=Math.imul(x,0x45d9f3b)>>>0; x^=x>>>16; x=Math.imul(x,0x45d9f3b)>>>0; return (x^(x>>>16))>>>0;
-  }
-  function openingJitter(move,seed,ply){
-    if(ply>5 || rootMoveCount>=10) return 0;
-    const k=(moveKey(move)^seed^Math.imul((ply+1)>>>0,0x9e3779b9))>>>0;
-    return (openingRand32(k)%10000)/10000;
-  }
-  function chooseOpeningCandidate(st,candidates,seed,ply){
-    if(!candidates||candidates.length<2 || ply!==0 || rootMoveCount!==0) return null;
-    const top=candidates.slice(0,10);
-    const best=top[0].score;
-    // The opening pool is the engine's best 10 searched moves, but only candidates
-    // that remain close to the principal move are eligible. This gives variety without
-    // sacrificing tactical soundness.
-    const window=520;
-    const pool=[];
-    for(let i=0;i<top.length;i++){
-      const c=top[i];
-      if(c.score>=best-window && !isCapture(st,c.move) && c.move.tr!==goal('blue') && c.move.tr!==goal('red')) pool.push(c);
-    }
-    if(pool.length<2) return null;
-    // Randomness is used only to break close opening ties. Stronger candidates get a
-    // higher probability, and the seed changes every new game.
-    let total=0;
-    const weights=new Array(pool.length);
-    for(let i=0;i<pool.length;i++){
-      const gap=Math.max(0,best-pool[i].score);
-      const w=Math.max(0.10,1-gap/window*0.82);
-      weights[i]=w;
-      total+=w;
-    }
-    let r=((openingRand32((seed^0xA53C9E17)>>>0)%1000000)/1000000)*total;
-    for(let i=0;i<pool.length;i++){
-      r-=weights[i];
-      if(r<=0)return pool[i].move;
-    }
-    return pool[pool.length-1].move;
-  }
-
   function rootSearch(st,p,depth,previousScore,preferredMove){
     const enemy=opp(p),enemyWins=threatCount(st,enemy,1),acts=[];
     legalActs(st,p,acts,enemyWins);if(!acts.length)return{score:-MATE,move:null,candidates:[]};
@@ -1418,10 +1445,10 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
 
   function antiBlunderAudit(st,p,candidates,baseScore,depthBudget){
     if(!candidates||!candidates.length)return null;
-    let best=null,bestScore=-Infinity;const enemy=opp(p);
+    let best=null,bestScore=-Infinity;const enemy=opp(p),auditEnd=searchStart+TIME_LIMIT-520;
     const auditDepth=Math.max(2,Math.min(5,depthBudget||3));
     for(let i=0;i<Math.min(10,candidates.length);i++){
-      if(Date.now()-searchStart>TIME_LIMIT-520)break;
+      if(Date.now()>auditEnd)break;
       const a=candidates[i].move;if(!a)continue;
       const u=makeMove(st,p,a);let score=-Infinity,immediateLoss=false;
       try{
@@ -1480,16 +1507,22 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
     const rootActs=[];const enemyWins=threatCount(st,opp(ai),1);legalActs(st,ai,rootActs,enemyWins);
     if(!rootActs.length){self.postMessage({requestId,bestAction:null,stats:{depth:0,nodes,score:-MATE,engine:'SSS Titan Engine v9 - Material Guard'}});return;}
     const immediate=winningMoves(st,ai,[]);if(immediate.length){self.postMessage({requestId,bestAction:toExternal(immediate[0]),stats:{depth:1,nodes:1,score:MATE,engine:'SSS Titan Engine v9 - Material Guard'}});return;}
-    let bestMove=rootActs[0],bestVal=-Infinity,completedDepth=0,previousScore=0,preferredMove=null,lastCandidates=null;
+    if(rootActs.length===1)TIME_LIMIT=Math.min(TIME_LIMIT,120);
+    let bestMove=rootActs[0],bestVal=-Infinity,completedDepth=0,previousScore=0,preferredMove=null,lastCandidates=null,lastIterMs=0,stable=0,prevMove=null,prevScore=0;
     // Reserve a slice of the time budget so a single safety audit can run *after* the deepest
     // search we manage to complete, rather than interrupting/overwriting mid-search results.
     for(let depth=1;depth<=MAX_DEPTH;depth++){
-      if(Date.now()-searchStart>TIME_LIMIT-900)break;
+      const elapsed=Date.now()-searchStart;if(elapsed>TIME_LIMIT-900)break;
+      const gap1=lastCandidates&&lastCandidates.length>1?lastCandidates[0].score-lastCandidates[1].score:0;
+      if(depth>=4&&((stable>=3&&elapsed>TIME_LIMIT*0.15)||(stable>=2&&elapsed>TIME_LIMIT*0.3)||(gap1>7000&&stable>=1&&elapsed>TIME_LIMIT*0.1)))break;
+      if(depth>=6&&lastIterMs>0&&elapsed+lastIterMs*1.3>TIME_LIMIT-900)break;
+      const iterT0=Date.now();
       try{
         const result=rootSearch(st,ai,depth,completedDepth>=3?previousScore:NaN,preferredMove);
-        if(result.move){bestMove=result.move;bestVal=result.score;previousScore=result.score;preferredMove=result.move;lastCandidates=result.candidates;completedDepth=depth;}
+        if(result.move){bestMove=result.move;bestVal=result.score;previousScore=result.score;preferredMove=result.move;lastCandidates=result.candidates;completedDepth=depth;if(prevMove&&sameMove(prevMove,result.move)&&Math.abs(result.score-prevScore)<300)stable++;else stable=0;prevMove=result.move;prevScore=result.score;}
         if(Math.abs(bestVal)>=MATE-100)break;
       }catch(err){if(err&&err.message==='TO')break;throw err;}
+      lastIterMs=Date.now()-iterT0;
     }
     // Anti-blunder audit: run exactly once, on the best line the deep search actually found, using
     // an audit depth that scales with how deep we got (instead of being capped at a fixed shallow
@@ -1502,11 +1535,11 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
       const audited=antiBlunderAudit(st,ai,lastCandidates,bestVal,auditBudget);
       if(audited)bestMove=audited;
     }
-    // Diversify only after the strongest completed search. This means randomness can never
-    // change the tactical search itself; it only chooses among genuinely close opening moves.
-    if(completedDepth>=3 && rootMoveCount===0 && lastCandidates){
-      const varied=chooseOpeningCandidate(st,lastCandidates,gameSeed,0);
-      if(varied && Math.abs(bestVal)<MATE-1000)bestMove=varied;
+    if(d.difficulty!=='review'&&rootMoveCount<12){
+      if(completedDepth>=5&&lastCandidates&&lastCandidates.length>1&&Math.abs(bestVal)<50000){
+        const margin=rootMoveCount<4?450:250,pool=lastCandidates.slice(0,4).filter(c=>c.move&&c.score>=lastCandidates[0].score-margin);
+        if(pool.length>1&&pool.some(c=>sameMove(c.move,bestMove)))bestMove=pool[(Math.random()*pool.length)|0].move;
+      }else if(completedDepth===0&&d.difficulty==='easy'&&rootActs.length>1)bestMove=rootActs[(Math.random()*rootActs.length)|0];
     }
     self.postMessage({requestId,bestAction:toExternal(bestMove),stats:{depth:completedDepth,nodes,score:bestVal,engine:'SSS Titan Engine v9 - Material Guard'}});
   }`;
@@ -1554,7 +1587,7 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
       const id = ++evalSerial;
       evalMap[id] = resolve;
       try {
-        analysisWorker.postMessage({ board: b, hands: h, aiPlayer: side, moveCount, rootRepetitionCount: 1, quietTurnCount: quiet, openingSeed: 0, difficulty: 'medium', requestId: id });
+        analysisWorker.postMessage({ board: b, hands: h, aiPlayer: side, moveCount, rootRepetitionCount: 1, quietTurnCount: quiet, openingSeed: 0, difficulty: 'review', requestId: id });
       } catch (e) {
         delete evalMap[id];
         resolve({ bestAction: null, stats: { score: 0 } });
@@ -1662,6 +1695,7 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
   let analysisWorker = null;
   let evalSerial = 0;
   let evalMap = {};
+  let replayingImport = false;
 
   // --- Bot difficulty (PVE only) ---
   let aiDifficulty = 'medium';
@@ -1960,7 +1994,7 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
 
   function chooseSide(side) { playerSide = side; document.getElementById('sideSelectScreen').classList.add('hidden'); checkTutorialOrStart(); }
   function checkTutorialOrStart() { if(hasViewedTutorial) initGame(); else document.getElementById('tutorialPromptScreen').classList.remove('hidden'); }
-  function startTutorial() { hasViewedTutorial = true; document.getElementById('tutorialPromptScreen').classList.add('hidden'); document.getElementById('tutorialContentScreen').classList.remove('hidden'); }
+  function startTutorial() { tutIndex = 0; renderTut(); hasViewedTutorial = true; document.getElementById('tutorialPromptScreen').classList.add('hidden'); document.getElementById('tutorialContentScreen').classList.remove('hidden'); }
   function skipTutorial() { hasViewedTutorial = true; document.getElementById('tutorialPromptScreen').classList.add('hidden'); initGame(); }
   function closeTutorial() { document.getElementById('tutorialContentScreen').classList.add('hidden'); initGame(); }
   function hideAllOverlays() { document.querySelectorAll('.screen-overlay').forEach(el => el.classList.add('hidden')); }
@@ -2036,13 +2070,16 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
   // opponent's best achievable score, negated, approximates the mover's realized value —
   // comparing that to what the mover could ideally have achieved gives the "loss" caused
   // by the move actually played.
+  function winPct(s) { return 100 / (1 + Math.exp(-s / 2500)); }
+  function describeAction(a) { return a.type === 'move' ? `${getCoordNotation(a.from.r, a.from.c)} → ${getCoordNotation(a.to.r, a.to.c)}` : `${SYMBOLS[a.pieceType]} @ ${getCoordNotation(a.to.r, a.to.c)}`; }
+  function setEvalBar(score) { const f = document.getElementById('evalFill'); if (f) f.style.width = winPct(turn === 'blue' ? score : -score).toFixed(1) + '%'; }
   function classifyMoveQuality(diff) {
-    if (diff <= 60) return { label: 'Best', cls: 'best', symbol: '★' };
-    if (diff <= 300) return { label: 'Good', cls: 'good', symbol: '+' };
-    if (diff <= 800) return { label: 'Mid', cls: 'mid', symbol: '~' };
+    if (diff <= 1.5) return { label: 'Best', cls: 'best', symbol: '★' };
+    if (diff <= 5) return { label: 'Good', cls: 'good', symbol: '+' };
+    if (diff <= 10) return { label: 'Mid', cls: 'mid', symbol: '~' };
     // Keep the existing "Inaccuracy" label, but use the requested mid-quality symbol.
-    if (diff <= 2000) return { label: 'Inaccuracy', cls: 'inacc', symbol: '~' };
-    if (diff <= 6000) return { label: 'Mistake', cls: 'mistake', symbol: '?' };
+    if (diff <= 20) return { label: 'Inaccuracy', cls: 'inacc', symbol: '~' };
+    if (diff <= 35) return { label: 'Mistake', cls: 'mistake', symbol: '?' };
     return { label: 'Blunder', cls: 'blunder', symbol: '??' };
   }
   function classifyLastMove(prior, curr) {
@@ -2057,7 +2094,12 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
     let diff = idealForMover - actualForMover;
     if (!isFinite(diff)) diff = 0;
     diff = Math.max(0, diff);
-    const q = classifyMoveQuality(diff);
+    const played = actionLog[plyIdx], pb = prior.bestAction;
+    if (played && pb && played.type === pb.type && played.to.r === pb.to.r && played.to.c === pb.to.c &&
+        (played.type === 'move' ? (played.from.r === pb.from.r && played.from.c === pb.from.c) : played.pieceType === pb.pieceType)) diff = 0;
+    const wd = Math.max(0, diff ? winPct(idealForMover) - winPct(actualForMover) : 0);
+    const q = classifyMoveQuality(wd);
+    q.diff = wd; q.better = diff > 0 ? pb : null;
     moveQuality[plyIdx] = q;
     const items = document.querySelectorAll('#moveLogList .log-item');
     const el = items[plyIdx];
@@ -2065,12 +2107,23 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
       const badge = document.createElement('span');
       badge.className = `quality-badge q-${q.cls}`;
       badge.textContent = q.label;
+      if (q.better) el.title = 'Better was ' + describeAction(q.better);
       el.appendChild(badge);
     }
   }
   function formatEvalText(score, side) {
     const cp = (score / 100).toFixed(1);
     return `${side === 'blue' ? '🔵' : '🔴'} to move · eval ${score > 0 ? '+' : ''}${cp}`;
+  }
+  function reviewAccuracy(side) {
+    let sum = 0, n = 0;
+    moveQuality.forEach((q, i) => { if (q && actionLog[i] && actionLog[i].player === side) { sum += Math.max(0, Math.min(100, 103.17 * Math.exp(-0.04354 * (q.diff || 0)) - 3.17)); n++; } });
+    return n ? Math.round(sum / n) : null;
+  }
+  function accuracyText() {
+    const b = reviewAccuracy('blue'), r = reviewAccuracy('red');
+    if (b === null && r === null) return '';
+    return ' · Accuracy ' + (b !== null ? `🔵 ${b}%` : '') + (b !== null && r !== null ? ' ' : '') + (r !== null ? `🔴 ${r}%` : '');
   }
   function setAnalysisStatus(t) {
     const el = document.getElementById('analysisEvalText');
@@ -2088,10 +2141,11 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
     currentBestMove = gameOver ? null : result.bestAction;
     drawBestMoveOverlay();
     if (gameOver) {
-      setAnalysisStatus(analysisGameEndText || 'Game over');
+      setAnalysisStatus((analysisGameEndText || 'Game over') + accuracyText());
     } else {
       const score = (result.stats && typeof result.stats.score === 'number') ? result.stats.score : 0;
-      setAnalysisStatus(formatEvalText(score, turn));
+      setEvalBar(score);
+      setAnalysisStatus(formatEvalText(score, turn) + accuracyText());
     }
     render();
   }
@@ -2192,6 +2246,8 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
     await replayImportedGame(actions);
   }
   async function replayImportedGame(actions) {
+    replayingImport = true;
+    try {
     for (const act of actions) {
       if (gameOver) break;
       await refreshAnalysis(); // evaluate the position that exists before this move is played
@@ -2209,6 +2265,7 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
       if (!ok) { showCustomAlert('The imported PGN contains an illegal move — stopped analysis at that point.', 'Import Warning'); break; }
       render();
     }
+    } finally { replayingImport = false; }
     if (!gameOver) await refreshAnalysis();
   }
 
@@ -2347,7 +2404,7 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
     if(!hasMove) return endGame(turn==='blue'?'red':'blue', `${turn==='blue'?'Blue':'Red'} has no legal moves. ${turn==='blue'?'Red':'Blue'} wins!`);
     if(checkDrawRules()) return;
     render();
-    if(analysisMode) refreshAnalysis();
+    if(analysisMode && !replayingImport) refreshAnalysis();
     if(!gameOver && gameMode==='pve' && turn!==playerSide) triggerAIMove();
   }
 
@@ -2528,9 +2585,12 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
     }
 
     ['blue','red'].forEach(p => {
+      const hh = document.getElementById(p + 'HandBox').firstElementChild;
+      if (hh) hh.textContent = `${p==='blue'?'🔵 BLUE':'🔴 RED'} HAND · ${currentHands[p].length}`;
       ['scissors','rock','paper'].forEach(type => {
         const count = currentHands[p].filter(t=>t===type).length, slot = document.getElementById(`${p}-hand-${type}`);
         document.getElementById(`${p}-count-${type}`).textContent = count;
+        slot.classList.toggle('empty', count === 0);
         if(!isHistory && count>0 && p===turn && (gameMode==='pvp'||p===playerSide)) slot.classList.remove('disabled');
         else slot.classList.add('disabled');
         if(!isHistory && selectedHandPiece===type && p===turn) slot.classList.add('selected');
@@ -2539,6 +2599,60 @@ const workerCode = `  // SSS TITAN ENGINE v8 — deep tactical / multi-PV anti-b
     });
   }
 
+  const TUT = [
+    { t: 'Reach the far side', x: "Walk any piece onto your opponent's home row to win. You also win if they have no legal moves.", g: ['.^ .^ .^ .^ .^', '. . .* . .', '. . S . .'] },
+    { t: 'Step any direction', x: 'Move one square in any of the 8 directions onto an empty square.', g: ['. . . . .', '. .* .* .* .', '. .* R .* .', '. .* .* .* .'] },
+    { t: 'Jump your own pieces', x: 'Hop over one of your own pieces, straight or diagonal, and land just beyond it.', g: ['. . . . .', 'S P .* . .', '. . . . .'] },
+    { t: 'Rock, paper, scissors', x: 'A piece captures the type it beats by moving onto it.', c: 1, g: ['S p! . . .'] },
+    { t: 'Captured pieces join your hand', x: 'Instead of moving, you can drop a piece from your hand onto any empty square in your own four home rows.', h: 1, g: ['.* .* .* .* .*'] },
+    { t: 'Draws', x: 'The game is drawn after the same position appears three times, or after 50 moves in a row with no capture or drop.', i: '⚖️' }
+  ];
+  let tutIndex = 0;
+  function tutGrid(rows) {
+    const M = { S: ['blue', '✂️'], R: ['blue', '🪨'], P: ['blue', '📄'], s: ['red', '✂️'], r: ['red', '🪨'], p: ['red', '📄'] };
+    return `<div class="tg" style="grid-template-columns:repeat(${rows[0].split(' ').length},1fr)">` + rows.map(r => r.split(' ').map(tok => {
+      const pc = M[tok[0]], m = tok.slice(1);
+      return `<div class="tc${m.includes('^') ? ' goal' : ''}${m.includes('*') ? ' dot' : ''}${m.includes('!') ? ' hit' : ''}">${pc ? `<span class="piece ${pc[0]}">${pc[1]}</span>` : ''}</div>`;
+    }).join('')).join('') + '</div>';
+  }
+  function renderTut() {
+    const s = TUT[tutIndex];
+    document.getElementById('tutStage').innerHTML = `<div class="tut-slide"><h3>${s.t}</h3>` +
+      (s.c ? '<div class="tut-cycle"><span>✂️ beats 📄</span><span>📄 beats 🪨</span><span>🪨 beats ✂️</span></div>' : '') +
+      (s.i ? `<div style="font-size:56px">${s.i}</div>` : '') + (s.g ? tutGrid(s.g) : '') +
+      (s.h ? '<div class="tut-hand">Your hand: <b>📄 ×1</b></div>' : '') + `<p>${s.x}</p></div>`;
+    document.getElementById('tutDots').innerHTML = TUT.map((_, i) => `<i class="${i === tutIndex ? 'on' : ''}" onclick="tutGo(${i})"></i>`).join('');
+    document.getElementById('tutBack').style.visibility = tutIndex ? 'visible' : 'hidden';
+    document.getElementById('tutNext').textContent = tutIndex === TUT.length - 1 ? "Got it, let's play" : 'Next';
+  }
+  function tutGo(i) { tutIndex = Math.max(0, Math.min(TUT.length - 1, i)); renderTut(); }
+  function tutStep(d) { if (d > 0 && tutIndex === TUT.length - 1) return closeTutorial(); tutGo(tutIndex + d); }
+  document.addEventListener('keydown', e => {
+    if (document.getElementById('tutorialContentScreen').classList.contains('hidden')) return;
+    if (e.key === 'ArrowRight') tutStep(1); else if (e.key === 'ArrowLeft') tutStep(-1);
+  });
+  function reviewLastGame() {
+    const t = generatePGNText(); if (!t) return;
+    document.getElementById('pgnImportInput').value = t;
+    document.getElementById('gameOverScreen').classList.add('hidden');
+    submitImportedPGN();
+  }
+  document.addEventListener('keydown', e => {
+    if (!analysisMode || !moveHistory.length || /INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return;
+    const n = moveHistory.length, cur = viewHistoryIndex === -1 ? n - 1 : viewHistoryIndex;
+    if (e.key === 'ArrowLeft') viewHistoryIndex = Math.max(0, cur - 1);
+    else if (e.key === 'ArrowRight') viewHistoryIndex = cur + 1 >= n ? -1 : cur + 1;
+    else return;
+    e.preventDefault(); render();
+  });
+  function saveSettings() { try { localStorage.setItem('sss.settings', JSON.stringify({ diff: aiDifficulty, vol: currentVolume, tut: hasViewedTutorial })); } catch (e) {} }
+  try {
+    const st = JSON.parse(localStorage.getItem('sss.settings') || '{}');
+    if (['easy', 'medium', 'hard'].includes(st.diff)) aiDifficulty = st.diff;
+    if (typeof st.vol === 'number') { currentVolume = st.vol; document.getElementById('volumeSlider').value = st.vol; }
+    if (st.tut) hasViewedTutorial = true;
+  } catch (e) {}
+  ['setDifficulty', 'changeVolume', 'startTutorial', 'skipTutorial'].forEach(n => { const f = window[n]; window[n] = function () { const r = f.apply(this, arguments); saveSettings(); return r; }; });
   updateDifficultyButtons();
 </script>
 </body>
